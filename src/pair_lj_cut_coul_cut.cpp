@@ -488,6 +488,21 @@ void PairLJCutCoulCut::born_matrix(int i, int j, int itype, int jtype, double rs
   du2pair = factor_lj * du2_lj + factor_coul * du2_coul;
 }
 
+double PairLJCutCoulCut::single_hessian(int /*i*/, int /*j*/, int itype, int jtype, double rsq,
+                         double delr[3], double factor_coul, double factor_lj,
+                         double &fforce, double d2u[6])
+{
+
+  double r2inv,r6inv,forcelj,philj,r,rinv;
+
+  r2inv = 1.0/rsq;
+  r6inv = r2inv*r2inv*r2inv;
+  rinv  = sqrt(r2inv);
+  r     = sqrt(rsq);
+
+  return 0.0
+}
+
 /* ---------------------------------------------------------------------- */
 
 void *PairLJCutCoulCut::extract(const char *str, int &dim)

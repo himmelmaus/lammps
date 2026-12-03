@@ -41,6 +41,7 @@ class PairLJCutCoulCut : public Pair {
   void write_data_all(FILE *) override;
   double single(int, int, int, int, double, double, double, double &) override;
   void born_matrix(int, int, int, int, double, double, double, double &, double &) override;
+  double single_hessian(int, int, int, int, double, double[3], double, double, double &, double[6]) override;
   void *extract(const char *, int &) override;
 
  protected:
